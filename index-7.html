@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KGV Service – Développement Web & Informatique | Cotonou, Bénin</title>
+  <meta name="description" content="KGV Service : expert en développement web, applications, e-commerce et maintenance informatique. Basé à Cotonou, Bénin. Nous travaillons pour le monde entier." />
+  <meta name="keywords" content="développement web, informatique, site web, e-commerce, application web, Cotonou, Bénin, Afrique, design UI UX, maintenance informatique" />
+  <meta name="author" content="KGV Service" />
+  <meta property="og:title" content="KGV Service – Développement Web & Informatique" />
+  <meta property="og:description" content="Solutions web et informatiques sur mesure. Basé au Bénin, disponible pour le monde entier." />
+  <meta property="og:type" content="website" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://fanciful-bonbon-30f107.netlify.app" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0f1e;
+      --surface: #101828;
+      --accent: #00e5ff;
+      --accent2: #7b61ff;
+      --text: #e8eaf0;
+      --muted: #7a8499;
+      --card: #131c30;
+      --border: rgba(0,229,255,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.35;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 6%;
+      background: rgba(10,15,30,0.75);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+    }
+    .logo span { color: var(--text); }
+
+    nav ul {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #0a0f1e !important;
+      padding: 0.5rem 1.3rem;
+      border-radius: 50px;
+      font-weight: 700 !important;
+      transition: opacity 0.2s !important;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 9rem 6% 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,229,255,0.12) 0%, transparent 70%);
+      top: -150px; right: -200px;
+      pointer-events: none;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .hero-glow2 {
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(123,97,255,0.1) 0%, transparent 70%);
+      bottom: -100px; left: -100px;
+      pointer-events: none;
+      animation: pulse 8s ease-in-out infinite reverse;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.08); opacity: 0.7; }
+    }
+
+    .hero-content { position: relative; max-width: 750px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0,229,255,0.08);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: blink 1.5s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0a0f1e;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 30px rgba(0,229,255,0.25);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(0,229,255,0.4);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.95rem;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── STATS ─── */
+    .stats-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      padding: 2rem 6%;
+      flex-wrap: wrap;
+    }
+    .stat {
+      flex: 1;
+      min-width: 160px;
+      text-align: center;
+      padding: 1rem 2rem;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 6rem 6%; }
+    .section-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 480px;
+      font-weight: 300;
+      margin-bottom: 3.5rem;
+    }
+
+    /* ─── FORMATIONS ─── */
+    .formations-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
+    .formation-card {
+      display: flex; align-items: center; gap: 1.2rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.2rem 1.5rem;
+      text-decoration: none; color: var(--text);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .formation-card::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px; background: var(--accent);
+      transform: scaleY(0); transform-origin: bottom; transition: transform 0.25s;
+    }
+    .formation-card:hover { transform: translateX(6px); border-color: rgba(0,229,255,0.3); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+    .formation-card:hover::before { transform: scaleY(1); }
+    .formation-badge {
+      width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; font-weight: 800; font-family: 'Syne', sans-serif;
+      color: white;
+    }
+    .formation-info { flex: 1; }
+    .formation-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.25rem; }
+    .formation-desc { color: var(--muted); font-size: 0.82rem; line-height: 1.4; font-weight: 300; margin-bottom: 0.5rem; }
+    .formation-meta { display: flex; gap: 1rem; align-items: center; }
+    .formation-days { font-size: 0.75rem; color: var(--muted); }
+    .formation-price { font-size: 0.8rem; color: var(--accent); font-weight: 600; font-family: 'Syne', sans-serif; }
+    .formation-arrow { color: var(--muted); font-size: 1.2rem; flex-shrink: 0; transition: transform 0.2s, color 0.2s; }
+    .formation-card:hover .formation-arrow { transform: translateX(4px); color: var(--accent); }
+
+    /* ─── SERVICES ─── */
+
+    /* ─── WHATSAPP CHAT ─── */
+    .wa-chat-box {
+      max-width: 680px; margin: 0 auto;
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      border: 1px solid var(--border);
+    }
+    .wa-chat-header {
+      background: #1f2c34;
+      padding: 1rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .wa-chat-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-weight: 800; color: #0a0f1e; font-size: 1.1rem;
+    }
+    .wa-chat-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; }
+    .wa-chat-status { font-size: 0.78rem; color: #8899a6; }
+    .wa-chat-body {
+      background: #0b141a;
+      padding: 1.5rem;
+      display: flex; flex-direction: column; gap: 0.6rem;
+      max-height: 500px; overflow-y: auto;
+    }
+    .wa-msg { display: flex; }
+    .wa-received { justify-content: flex-start; }
+    .wa-sent { justify-content: flex-end; }
+    .wa-bubble {
+      max-width: 75%;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .wa-received .wa-bubble { background: #1f2c34; color: #e9edef; border-top-left-radius: 0; }
+    .wa-sent .wa-bubble { background: #005c4b; color: #e9edef; border-top-right-radius: 0; }
+    .wa-sender { font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-bottom: 0.3rem; }
+    .wa-time { font-size: 0.68rem; color: #8899a6; text-align: right; margin-top: 0.3rem; }
+
+    /* ─── PAYS CLIQUABLES ─── */
+    .flag-item { cursor: pointer; transition: all 0.2s; }
+    .flag-item.active { background: rgba(0,229,255,0.15); border-color: var(--accent); color: var(--accent); }
+    .country-info { margin-top: 1.5rem; min-height: 60px; }
+    .country-detail {
+      background: var(--card); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent); border-radius: 10px;
+      padding: 1rem 1.2rem; font-size: 0.9rem; color: var(--muted);
+      line-height: 1.6; animation: fadeUp 0.3s ease;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,229,255,0.3);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+    .service-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.7rem;
+    }
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .service-img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1.2rem;
+      display: block;
+      filter: brightness(0.85) saturate(0.9);
+      transition: filter 0.3s, transform 0.3s;
+      overflow: hidden;
+    }
+    .service-card:hover .service-img {
+      filter: brightness(1) saturate(1.1);
+      transform: scale(1.02);
+    }
+
+    /* ─── CLICK BUTTON ─── */
+    .service-btn {
+      margin-top: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(0,229,255,0.08);
+      border: 1px solid rgba(0,229,255,0.25);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      padding: 0.45rem 1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      letter-spacing: 0.04em;
+    }
+    .service-btn:hover { background: rgba(0,229,255,0.18); border-color: var(--accent); }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: fadeUp 0.3s ease;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .modal-close {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.12); }
+    .modal-body { padding: 1.5rem 2rem 2rem; }
+    .modal-img {
+      width: 100%; height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Plans */
+    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .plan {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      background: var(--card);
+      position: relative;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .plan:hover { border-color: rgba(0,229,255,0.35); transform: translateY(-2px); }
+    .plan-vip {
+      border-color: rgba(123,97,255,0.4);
+      background: linear-gradient(135deg, rgba(123,97,255,0.08), rgba(0,229,255,0.05));
+    }
+    .plan-vip::before {
+      content: '👑 VIP';
+      position: absolute;
+      top: -10px; right: 12px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      color: #0a0f1e;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 50px;
+      letter-spacing: 0.06em;
+    }
+    .plan-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .plan-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .plan-vip .plan-price { color: var(--accent2); }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .plan-features li {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-weight: 300;
+    }
+    .plan-features li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .plan-vip .plan-features li::before { color: var(--accent2); }
+
+    .modal-cta {
+      margin-top: 1.5rem;
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0a0f1e;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      padding: 0.9rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: opacity 0.2s;
+    }
+    .modal-cta:hover { opacity: 0.85; }
+
+    @media (max-width: 500px) {
+      .plans { grid-template-columns: 1fr; }
+      .modal-body { padding: 1rem 1.2rem 1.5rem; }
+    }
+
+    /* ─── WHATSAPP FLOTTANT ─── */
+    .wa-btn {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      z-index: 200;
+      background: #25D366;
+      color: white;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      animation: waPulse 2s ease-in-out infinite;
+      transition: transform 0.2s;
+    }
+    .wa-btn:hover { transform: scale(1.1); }
+    @keyframes waPulse {
+      0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+      50% { box-shadow: 0 4px 35px rgba(37,211,102,0.8); }
+    }
+    .wa-tooltip {
+      position: fixed;
+      bottom: 2.5rem; right: 5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      z-index: 199;
+      animation: fadeUp 0.5s 1s ease both;
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .testi-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .testi-card:hover { transform: translateY(-4px); border-color: rgba(0,229,255,0.3); }
+    .testi-stars { color: #fbbf24; font-size: 1rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
+    .testi-text { color: var(--muted); font-size: 0.92rem; line-height: 1.7; font-weight: 300; margin-bottom: 1.5rem; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; color: #0a0f1e;
+      flex-shrink: 0;
+    }
+    .testi-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; }
+    .testi-country { font-size: 0.78rem; color: var(--muted); }
+
+    /* ─── MONDE ─── */
+    #monde { background: var(--bg); }
+    .monde-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .monde-flags { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+    .flag-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.6rem 1.2rem; font-size: 0.88rem; display: flex; align-items: center; gap: 0.5rem;
+      transition: border-color 0.2s;
+    }
+    .flag-item:hover { border-color: var(--accent); }
+    .monde-img { width: 100%; border-radius: 16px; object-fit: cover; height: 320px; filter: brightness(0.8) saturate(0.8); }
+
+    @media (max-width: 768px) {
+      .monde-inner { grid-template-columns: 1fr; }
+      .wa-tooltip { display: none; }
+    }
+    #about {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-box::after {
+      content: '</>';
+      font-family: 'Syne', sans-serif;
+      font-size: 8rem;
+      font-weight: 800;
+      color: rgba(0,229,255,0.05);
+      position: absolute;
+      bottom: -1rem;
+      right: 1rem;
+      line-height: 1;
+    }
+    .about-box p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.95rem;
+      font-weight: 300;
+      position: relative;
+      z-index: 1;
+    }
+    .about-box p + p { margin-top: 1rem; }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 2rem;
+    }
+    .skill-tag {
+      background: rgba(0,229,255,0.08);
+      border: 1px solid rgba(0,229,255,0.2);
+      color: var(--accent);
+      font-size: 0.78rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 50px;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .skill-tag:hover {
+      background: rgba(0,229,255,0.2);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--bg); }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 0.5rem; }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .contact-item:hover { border-color: rgba(0,229,255,0.35); }
+    .contact-item-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .contact-item-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    .contact-item-value {
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .contact-item-value a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-item-value a:hover { color: var(--accent); }
+
+    /* Form */
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.4rem; }
+    label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    input, textarea, select {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,229,255,0.08);
+    }
+    textarea { resize: vertical; min-height: 130px; }
+    select option { background: var(--surface); }
+
+    .submit-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0a0f1e;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 0 30px rgba(0,229,255,0.2);
+    }
+    .submit-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+    .footer-logo span { color: var(--text); }
+    footer p {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- WHATSAPP FLOTTANT -->
+  <div class="wa-tooltip">💬 Discutons sur WhatsApp !</div>
+  <a class="wa-btn" href="https://wa.me/2290157469220?text=Bonjour%20KGV%20Service%2C%20je%20souhaite%20un%20devis%20pour%20mon%20projet." target="_blank" title="WhatsApp">&#128318;</a>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">KGV<span> Service</span></div>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#formations">Formations</a></li>
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Disponible pour de nouveaux projets
+      </div>
+      <h1>Votre vision,<br/><em>notre code.</em></h1>
+      <p class="hero-sub">
+        KGV Service conçoit des solutions web et informatiques sur mesure. Basé à Cotonou, Bénin — nous travaillons pour des clients partout dans le monde 🌍
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Démarrer un projet</a>
+        <a href="#services" class="btn-secondary">Voir nos services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Sites livrés dans les délais</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">50+</span>
+      <span class="stat-label">Projets réalisés</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">5★</span>
+      <span class="stat-label">Satisfaction client</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">24h</span>
+      <span class="stat-label">Temps de réponse</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <span class="section-label">Ce que nous faisons</span>
+    <h2 class="section-title">Nos services</h2>
+    <p class="section-sub">Des solutions digitales complètes adaptées à vos besoins et à votre budget.</p>
+    <div class="services-grid">
+      <div class="service-card" onclick="openModal('web')">
+        <img class="service-img" src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&q=80" alt="Création de sites web" />
+        <span class="service-icon">🌐</span>
+        <h3>Création de sites web</h3>
+        <p>Sites vitrines, portfolios, landing pages — modernes, responsives et optimisés pour les moteurs de recherche.</p>
+        <button class="service-btn">Voir les offres & prix →</button>
+      </div>
+      <div class="service-card" onclick="openModal('ecom')">
+        <img class="service-img" src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&q=80" alt="E-commerce" />
+        <span class="service-icon">🛒</span>
+        <h3>E-commerce</h3>
+        <p>Boutiques en ligne complètes avec gestion des produits, paiements sécurisés et tableau de bord administrateur.</p>
+        <button class="service-btn">Voir les offres & prix →</button>
+      </div>
+      <div class="service-card" onclick="openModal('app')">
+        <img class="service-img" src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?w=600&q=80" alt="Applications web" />
+        <span class="service-icon">⚙️</span>
+        <h3>Applications web</h3>
+        <p>Développement d'applications métier sur mesure, systèmes de gestion et plateformes interactives.</p>
+        <button class="service-btn">Voir les offres & prix →</button>
+      </div>
+      <div class="service-card" onclick="openModal('maintenance')">
+        <img class="service-img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Maintenance informatique" />
+        <span class="service-icon">🖥️</span>
+        <h3>Maintenance informatique</h3>
+        <p>Installation, configuration et dépannage de matériel informatique et de logiciels pour particuliers et entreprises.</p>
+        <button class="service-btn">Voir les offres & prix →</button>
+      </div>
+      <div class="service-card" onclick="openModal('design')">
+        <img class="service-img" src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80" alt="Design UI/UX" />
+        <span class="service-icon">🎨</span>
+        <h3>Design UI/UX</h3>
+        <p>Interfaces soignées et expériences utilisateur intuitives qui engagent vos visiteurs et convertissent.</p>
+        <button class="service-btn">Voir les offres & prix →</button>
+      </div>
+      <div class="service-card" onclick="openModal('secu')">
+        <img class="service-img" src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=600&q=80" alt="Sécurité & Hébergement" />
+        <span class="service-icon">🔒</span>
+        <h3>Sécurité & Hébergement</h3>
+        <p>Configuration d'hébergement, certificats SSL, sauvegardes automatiques et mise à jour sécurisée de vos sites.</p>
+        <button class="service-btn">Voir les offres & prix →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+    <div class="modal" id="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-title"></div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <img class="modal-img" id="modal-img" src="" alt="" />
+        <div class="plans" id="modal-plans"></div>
+        <a href="#contact" class="modal-cta" onclick="closeModal()">Demander un devis gratuit →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div>
+        <span class="section-label">Qui sommes-nous</span>
+        <h2 class="section-title">Expertise & Passion pour le digital</h2>
+        <p class="section-sub">Basés à Cotonou, nous accompagnons nos clients dans leur transformation numérique avec rigueur et créativité.</p>
+        <div class="skills-list">
+          <a href="formation-html-css.html" class="skill-tag">HTML / CSS</a>
+          <a href="formation-javascript.html" class="skill-tag">JavaScript</a>
+          <a href="formation-react.html" class="skill-tag">React</a>
+          <a href="formation-php.html" class="skill-tag">PHP</a>
+          <a href="formation-wordpress.html" class="skill-tag">WordPress</a>
+          <a href="formation-mysql.html" class="skill-tag">MySQL</a>
+          <a href="formation-nodejs.html" class="skill-tag">Node.js</a>
+          <a href="formation-uiux.html" class="skill-tag">UI/UX Design</a>
+          <a href="formation-seo.html" class="skill-tag">SEO</a>
+          <a href="formation-reseaux.html" class="skill-tag">Réseaux</a>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-box">
+          <p><strong>KGV Service</strong> est un site vitrine professionnel conçu pour présenter des services de développement web et informatique basés à <strong>Cotonou, Bénin</strong>.</p>
+
+          <p style="margin-top:1.2rem; color: var(--accent); font-family:'Syne',sans-serif; font-weight:700; font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase;">🎯 Objectif</p>
+          <p>Attirer des clients potentiels et leur donner envie de nous contacter pour leurs projets digitaux.</p>
+
+          <p style="margin-top:1.2rem; color: var(--accent); font-family:'Syne',sans-serif; font-weight:700; font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase;">📄 Structure du site</p>
+          <p>
+            <strong>Hero</strong> – Accroche visuelle forte avec appel à l'action · 
+            <strong>Statistiques</strong> – Chiffres clés pour inspirer confiance · 
+            <strong>Services</strong> – 6 domaines d'expertise · 
+            <strong>À propos</strong> – Histoire, valeurs et compétences · 
+            <strong>Contact</strong> – Formulaire + coordonnées complètes
+          </p>
+
+          <p style="margin-top:1.2rem; color: var(--accent); font-family:'Syne',sans-serif; font-weight:700; font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase;">🎨 Design</p>
+          <p>Thème sombre moderne avec accents cyan et violet, animations fluides et typographie soignée — un look professionnel et tech.</p>
+
+          <p style="margin-top:1.2rem; color: var(--accent); font-family:'Syne',sans-serif; font-weight:700; font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase;">📱 Compatibilité</p>
+          <p>Entièrement responsive — fonctionne sur mobile, tablette et ordinateur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATIONS -->
+  <section id="formations" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <span class="section-label">Apprenez avec nous</span>
+    <h2 class="section-title">Nos formations</h2>
+    <p class="section-sub">Cliquez sur une formation pour voir le programme complet, les tarifs et vous inscrire.</p>
+    <div class="formations-grid">
+
+      <a href="formation-html-css.html" class="formation-card">
+        <div class="formation-badge" style="background:#e34c26">🎨</div>
+        <div class="formation-info">
+          <div class="formation-name">HTML / CSS</div>
+          <div class="formation-desc">Construisez vos premières pages web professionnelles</div>
+          <div class="formation-meta">
+            <span class="formation-days">⚡ 14 jours</span>
+            <span class="formation-price">Dès 31 250 FCFA</span>
+          </div>
+        </div>
+        <div class="formation-arrow">→</div>
+      </a>
+
+      <a href="formation-javascript.html" class="formation-card">
+        <div class="formation-badge" style="background:#f7df1e;color:#0a0f1e">JS</div>
+        <div class="formation-info">
+          <div class="formation-name">JavaScript</div>
+          <div class="formation-desc">Maîtrisez le langage du web de A à Z</div>
+          <div class="formation-meta">
+            <span class="formation-days">⚡ 28 jours</span>
+            <span class="formation-price">Dès 93 750 FCFA</span>
+          </div>
+        </div>
+        <div class="formation-arrow">→</div>
+      </a>
+
+      <a href="formation-react.html" class="formation-card">
+        <div class="formation-badge" style="background:#61dafb;color:#0a0f1e">⚛️</div>
+        <div class="formation-info">
+          <div class="formation-name">React</div>
+          <div class="formation-desc">Devenez développeur React moderne et recherché</div>
+          <div class="formation-meta">
+            <span class="formation-days">⚡ 21 jours</span>
+            <span class="formation-price">Dès 100 000 FCFA</span>
+          </div>
+        </div>
+        <div class="formation-arrow">→</div>
+      </a>
+
+      <a href="formation-php.html" class="formation-card">
+        <div class="formation-badge" style="background:#8892be">🐘</div>
+        <div class="formation-info">
+          <div class="formation-name">PHP</div>
+          <div class="formation-desc">Maîtrisez le développement backend web</div>
+          <div class="formation-meta">
+            <span class="formation-days">⚡ 21 jours</span>
+            <span class="formation-price">Dès 87 500 FCFA</span>
+          </div>
+        </div>
+        <div class="formation-arrow">→</div>
+      </a>
+
+      <a href="formation-wordpress.html" class="formation-card">
+        <div class="formation-badge" style="background:#21759b">🔵</div>
+        <div class="formation-info">
+          <div class="formation-name">WordPress</div>
+          <div class="formation-desc">Créez des sites professionnels sans coder</div>
+          <div class="formation-meta">
+            <span class="formation-days">⚡ 10 jours</span>
+            <span class="formation-price">Dès 43 750 FCFA</span>
+          </div>
+        </div>
+        <div class="formation-arrow">→</div>
+      </a>
+
+      <a href="formation-mysql.html" class="formation-card">
+        <div class="formation-badge" style="background:#00758f">🗄️</div>
+        <div class="formation-info">
+          <div class="formation-name">MySQL</div>
+          <div class="formation-desc">Maîtrisez les bases de données relationnelles</div>
+          <div class="formation-meta">
+            <span class="formation-days">⚡ 14 jours</span>
+            <span class="formation-price">Dès 62 500 FCFA</span>
+          </div>
+        </div>
+        <div class="formation-arrow">→</div>
+      </a>
+
+      <a href="formation-nodejs.html" class="formation-card">
+        <div class="formation-badge" style="background:#68a063">🟢</div>
+        <div class="formation-info">
+          <div class="formation-name">Node.js</div>
+          <div class="formation-desc">Développez le backend en JavaScript</div>
+          <div class="formation-meta">
+            <span class="formation-days">⚡ 21 jours</span>
+            <span class="formation-price">Dès 100 000 FCFA</span>
+          </div>
+        </div>
+        <div class="formation-arrow">→</div>
+      </a>
+
+      <a href="formation-uiux.html" class="formation-card">
+        <div class="formation-badge" style="background:#ff6b6b">🖌️</div>
+        <div class="formation-info">
+          <div class="formation-name">UI/UX Design</div>
+          <div class="formation-desc">Créez des interfaces belles et intuitives</div>
+          <div class="formation-meta">
+            <span class="formation-days">⚡ 14 jours</span>
+            <span class="formation-price">Dès 62 500 FCFA</span>
+          </div>
+        </div>
+        <div class="formation-arrow">→</div>
+      </a>
+
+      <a href="formation-seo.html" class="formation-card">
+        <div class="formation-badge" style="background:#34a853">🔍</div>
+        <div class="formation-info">
+          <div class="formation-name">SEO</div>
+          <div class="formation-desc">Dominez les résultats Google et gagnez en visibilité</div>
+          <div class="formation-meta">
+            <span class="formation-days">⚡ 10 jours</span>
+            <span class="formation-price">Dès 43 750 FCFA</span>
+          </div>
+        </div>
+        <div class="formation-arrow">→</div>
+      </a>
+
+      <a href="formation-reseaux.html" class="formation-card">
+        <div class="formation-badge" style="background:#0066cc">🌐</div>
+        <div class="formation-info">
+          <div class="formation-name">Réseaux</div>
+          <div class="formation-desc">Maîtrisez l'infrastructure réseau et systèmes</div>
+          <div class="formation-meta">
+            <span class="formation-days">⚡ 21 jours</span>
+            <span class="formation-price">Dès 87 500 FCFA</span>
+          </div>
+        </div>
+        <div class="formation-arrow">→</div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- TÉMOIGNAGES STYLE WHATSAPP -->
+  <section id="testimonials">
+    <span class="section-label">Ils nous font confiance</span>
+    <h2 class="section-title">Témoignages clients</h2>
+    <p class="section-sub">Ce que nos clients disent de nous — comme une vraie conversation.</p>
+
+    <div class="wa-chat-box">
+      <div class="wa-chat-header">
+        <div class="wa-chat-avatar">K</div>
+        <div>
+          <div class="wa-chat-name">KGV Service</div>
+          <div class="wa-chat-status">🌍 Clients du monde entier</div>
+        </div>
+      </div>
+      <div class="wa-chat-body" id="chat-body">
+
+        <div class="wa-msg wa-received">
+          <div class="wa-bubble">
+            <div class="wa-sender">Adeola M. 🇳🇬 Nigeria</div>
+            KGV Service a transformé notre présence en ligne. Site moderne, rapide, livraison dans les délais. Équipe très professionnelle ! 🙌
+            <div class="wa-time">09:14 ✓✓</div>
+          </div>
+        </div>
+
+        <div class="wa-msg wa-sent">
+          <div class="wa-bubble">
+            Merci beaucoup Adeola ! C'était un plaisir de travailler avec vous 😊🙏
+            <div class="wa-time">09:16 ✓✓</div>
+          </div>
+        </div>
+
+        <div class="wa-msg wa-received">
+          <div class="wa-bubble">
+            <div class="wa-sender">Kofi A. 🇬🇭 Ghana</div>
+            Notre boutique en ligne tourne parfaitement. Le support est réactif. Je recommande KGV Service à tous mes partenaires ! ⭐⭐⭐⭐⭐
+            <div class="wa-time">10:02 ✓✓</div>
+          </div>
+        </div>
+
+        <div class="wa-msg wa-received">
+          <div class="wa-bubble">
+            <div class="wa-sender">Marie D. 🇫🇷 France</div>
+            Ils comprennent exactement ce que vous voulez et le réalisent avec talent. Mon appli de gestion est parfaite ! Merci KGV 🎉
+            <div class="wa-time">11:30 ✓✓</div>
+          </div>
+        </div>
+
+        <div class="wa-msg wa-sent">
+          <div class="wa-bubble">
+            C'est notre mission : transformer vos idées en réalité ! Merci Marie 🚀
+            <div class="wa-time">11:32 ✓✓</div>
+          </div>
+        </div>
+
+        <div class="wa-msg wa-received">
+          <div class="wa-bubble">
+            <div class="wa-sender">Sèmèdo J. 🇧🇯 Bénin</div>
+            Mon site vitrine est superbe et j'ai déjà reçu plusieurs clients grâce à lui. Prix raisonnables, résultat professionnel 💯
+            <div class="wa-time">13:45 ✓✓</div>
+          </div>
+        </div>
+
+        <div class="wa-msg wa-received">
+          <div class="wa-bubble">
+            <div class="wa-sender">Lina B. 🇨🇦 Canada</div>
+            Notre taux de conversion a augmenté de 40% après la refonte du design. Vraiment impressionnant ! ⭐⭐⭐⭐⭐
+            <div class="wa-time">15:20 ✓✓</div>
+          </div>
+        </div>
+
+        <div class="wa-msg wa-sent">
+          <div class="wa-bubble">
+            +40% c'est fantastique ! 🎯 Heureux d'avoir contribué à votre succès Lina !
+            <div class="wa-time">15:22 ✓✓</div>
+          </div>
+        </div>
+
+        <div class="wa-msg wa-received">
+          <div class="wa-bubble">
+            <div class="wa-sender">Omar T. 🇸🇳 Sénégal</div>
+            KGV Service est notre partenaire tech depuis 1 an. Très bonne communication, travail soigné, livraison rapide. Top ! 🔥
+            <div class="wa-time">16:55 ✓✓</div>
+          </div>
+        </div>
+
+        <div class="wa-msg wa-sent">
+          <div class="wa-bubble">
+            Merci Omar, partenaires pour longtemps ! 💪🤝
+            <div class="wa-time">16:57 ✓✓</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- NOUS TRAVAILLONS POUR LE MONDE -->
+  <section id="monde">
+    <div class="monde-inner">
+      <div>
+        <span class="section-label">Présence mondiale</span>
+        <h2 class="section-title">Basé au Bénin,<br/>ouvert au <em>monde entier</em></h2>
+        <p class="section-sub">Cliquez sur un pays pour voir les clients que nous y avons servis.</p>
+        <div class="monde-flags">
+          <div class="flag-item active" onclick="showCountry('bj')">🇧🇯 Bénin</div>
+          <div class="flag-item" onclick="showCountry('ng')">🇳🇬 Nigeria</div>
+          <div class="flag-item" onclick="showCountry('gh')">🇬🇭 Ghana</div>
+          <div class="flag-item" onclick="showCountry('sn')">🇸🇳 Sénégal</div>
+          <div class="flag-item" onclick="showCountry('ci')">🇨🇮 Côte d'Ivoire</div>
+          <div class="flag-item" onclick="showCountry('fr')">🇫🇷 France</div>
+          <div class="flag-item" onclick="showCountry('ca')">🇨🇦 Canada</div>
+          <div class="flag-item" onclick="showCountry('us')">🇺🇸 USA</div>
+          <div class="flag-item" onclick="showCountry('uk')">🇬🇧 UK</div>
+          <div class="flag-item" onclick="showCountry('de')">🇩🇪 Allemagne</div>
+        </div>
+        <div class="country-info" id="country-info">
+          <div class="country-detail">
+            <strong>🇧🇯 Bénin</strong> — Notre base. Nous accompagnons entreprises et startups béninoises dans leur transformation digitale.
+          </div>
+        </div>
+      </div>
+      <div>
+        <img class="monde-img" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80" alt="Monde entier" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <span class="section-label">Travaillons ensemble</span>
+    <h2 class="section-title">Contactez-nous</h2>
+    <p class="section-sub">Un projet en tête ? Une question ? Écrivez-nous, nous répondons sous 24h.</p>
+    <div class="contact-inner">
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="contact-item-icon">📞</span>
+          <div>
+            <div class="contact-item-label">Téléphone</div>
+            <div class="contact-item-value">
+              <a href="tel:+22901557786720">0155 778 672</a><br/>
+              <a href="tel:+22901574692200">0157 469 220</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">✉️</span>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">
+              <a href="mailto:jacquesignace21@gmail.com">jacquesignace21@gmail.com</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">📍</span>
+          <div>
+            <div class="contact-item-label">Localisation</div>
+            <div class="contact-item-value">Cotonou, Bénin</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">⏰</span>
+          <div>
+            <div class="contact-item-label">Disponibilité</div>
+            <div class="contact-item-value">Lun – Sam, 8h – 18h</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" action="https://formspree.io/f/mojbaepy" method="POST">
+        <div class="form-row">
+          <div class="field">
+            <label>Nom</label>
+            <input type="text" name="nom" placeholder="Votre nom" required />
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="votre@email.com" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>Service souhaité</label>
+          <select name="service">
+            <option value="">Choisir un service...</option>
+            <option>Création de site web</option>
+            <option>E-commerce</option>
+            <option>Application web</option>
+            <option>Maintenance informatique</option>
+            <option>Design UI/UX</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Message</label>
+          <textarea name="message" placeholder="Décrivez votre projet ou votre demande..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Envoyer le message →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">KGV<span> Service</span></div>
+    <p>© 2026 KGV Service – Cotonou, Bénin 🇧🇯 | Disponible dans le monde entier 🌍</p>
+    <p>Développement Web & Informatique</p>
+  </footer>
+
+  <script>
+    const services = {
+      web: {
+        title: '🌐 Création de sites web',
+        img: 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80',
+        standard: {
+          price: '50 000 FCFA',
+          features: ['Site vitrine 5 pages', 'Design responsive mobile', 'Formulaire de contact', 'Livraison en 7 jours']
+        },
+        vip: {
+          price: '100 000 FCFA',
+          features: ["Site jusqu'à 10 pages", 'Design premium personnalisé', 'Animations avancées', 'SEO optimisé', 'Livraison en 10 jours']
+        }
+      },
+      ecom: {
+        title: '🛒 E-commerce',
+        img: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&q=80',
+        standard: {
+          price: '150 000 FCFA',
+          features: ["Boutique jusqu'à 50 produits", 'Paiement en ligne sécurisé', 'Tableau de bord admin', 'Livraison en 14 jours']
+        },
+        vip: {
+          price: '300 000 FCFA',
+          features: ['Produits illimités', 'Multi-paiement (Mobile Money, carte)', 'Application mobile incluse', 'Formation administrateur', 'Livraison en 21 jours']
+        }
+      },
+      app: {
+        title: '⚙️ Applications web',
+        img: 'https://images.unsplash.com/photo-1555099962-4199c345e5dd?w=800&q=80',
+        standard: {
+          price: '200 000 FCFA',
+          features: ['Application sur mesure', 'Base de données', 'Interface admin', 'Livraison en 21 jours']
+        },
+        vip: {
+          price: '500 000 FCFA',
+          features: ['Application complexe sur mesure', 'API intégrée', 'Tableau de bord avancé', 'Maintenance 3 mois offerte', 'Livraison en 30 jours']
+        }
+      },
+      maintenance: {
+        title: '🖥️ Maintenance informatique',
+        img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80',
+        standard: {
+          price: '10 000 FCFA/mois',
+          features: ['Dépannage PC & logiciels', 'Installation Windows/Office', 'Nettoyage & optimisation', 'Intervention sous 24h']
+        },
+        vip: {
+          price: '25 000 FCFA/mois',
+          features: ['Intervention prioritaire', 'Suivi mensuel complet', 'Sauvegarde des données', 'Disponible 7j/7']
+        }
+      },
+      design: {
+        title: '🎨 Design UI/UX',
+        img: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80',
+        standard: {
+          price: '30 000 FCFA',
+          features: ['Maquette complète', '3 révisions incluses', 'Fichiers sources livrés', 'Livraison en 5 jours']
+        },
+        vip: {
+          price: '70 000 FCFA',
+          features: ['Charte graphique complète', 'Logo + identité visuelle', 'Révisions illimitées', 'Livraison en 7 jours']
+        }
+      },
+      secu: {
+        title: '🔒 Sécurité & Hébergement',
+        img: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=800&q=80',
+        standard: {
+          price: '20 000 FCFA/an',
+          features: ['Hébergement 1 an', 'Certificat SSL inclus', 'Sauvegardes automatiques', 'Support technique']
+        },
+        vip: {
+          price: '50 000 FCFA/an',
+          features: ['Hébergement premium', 'Protection anti-piratage', 'Surveillance 24h/24', 'Domaine offert 1 an']
+        }
+      }
+    };
+
+    const countries = {
+      bj: { flag:'🇧🇯', name:'Bénin', info:"Notre base d'opérations. Nous accompagnons entreprises et startups béninoises dans leur transformation digitale au quotidien." },
+      ng: { flag:'🇳🇬', name:'Nigeria', info:"Nous travaillons avec des entrepreneurs et PME nigérianes sur des sites e-commerce, applications et solutions digitales avancées." },
+      gh: { flag:'🇬🇭', name:'Ghana', info:"Partenaires de confiance pour des entreprises ghanéennes cherchant à digitaliser leurs activités et élargir leur clientèle en ligne." },
+      sn: { flag:'🇸🇳', name:'Sénégal', info:"Collaboration avec des startups et agences sénégalaises sur des projets web modernes et des applications métier sur mesure." },
+      ci: { flag:'🇨🇮', name:"Côte d'Ivoire", info:"Nous aidons des entreprises ivoiriennes à créer leur présence digitale avec des solutions adaptées au marché local et international." },
+      fr: { flag:'🇫🇷', name:'France', info:"Clients français qui font confiance à KGV Service pour le développement web, le design UI/UX et les applications à tarifs compétitifs." },
+      ca: { flag:'🇨🇦', name:'Canada', info:"Collaboration avec la diaspora africaine et des entreprises canadiennes cherchant des développeurs talentueux à coût raisonnable." },
+      us: { flag:'🇺🇸', name:'USA', info:"Partenariats avec des startups et entrepreneurs américains pour du développement web, mobile et des solutions SaaS innovantes." },
+      uk: { flag:'🇬🇧', name:'Royaume-Uni', info:"Nous livrons des projets web et digitaux pour des clients basés au Royaume-Uni avec des standards internationaux de qualité." },
+      de: { flag:'🇩🇪', name:'Allemagne', info:"Collaboration avec des entreprises allemandes sur des projets techniques complexes : ERP, applications web et interfaces avancées." },
+    };
+
+    function showCountry(code) {
+      const c = countries[code];
+      document.querySelectorAll('.flag-item').forEach(el => el.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      document.getElementById('country-info').innerHTML = `
+        <div class="country-detail">
+          <strong>${c.flag} ${c.name}</strong> — ${c.info}
+        </div>`;
+    }
+
+    function openModal(key) {
+      const s = services[key];
+      document.getElementById('modal-title').textContent = s.title;
+      document.getElementById('modal-img').src = s.img;
+      document.getElementById('modal-img').alt = s.title;
+
+      const makePlan = (data, isVip) => `
+        <div class="plan ${isVip ? 'plan-vip' : ''}">
+          <div class="plan-label">${isVip ? 'Offre VIP' : 'Offre Standard'}</div>
+          <div class="plan-price">${data.price}</div>
+          <ul class="plan-features">
+            ${data.features.map(f => `<li>${f}</li>`).join('')}
+          </ul>
+        </div>`;
+
+      document.getElementById('modal-plans').innerHTML =
+        makePlan(s.standard, false) + makePlan(s.vip, true);
+
+      document.getElementById('modal-overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOutside(e) {
+      if (e.target === document.getElementById('modal-overlay')) closeModal();
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.submit-btn');
+      btn.textContent = '✅ Message envoyé !';
+      btn.style.background = '#22c55e';
+      setTimeout(() => {
+        btn.textContent = 'Envoyer le message →';
+        btn.style.background = '';
+        e.target.reset();
+      }, 3000);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.style.opacity = '1';
+          el.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.service-card, .contact-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

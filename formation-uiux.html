@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Formation UI/UX Design – KGV Service</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#0a0f1e;--surface:#101828;--accent:#ff6b6b;--accent2:#7b61ff;--text:#e8eaf0;--muted:#7a8499;--card:#131c30;--border:rgba(255,255,255,0.1)}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 6%;background:rgba(10,15,30,0.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:#00e5ff;text-decoration:none}
+    .nav-logo span{color:var(--text)}
+    .nav-back{border:1px solid var(--border);color:var(--text);padding:0.5rem 1.2rem;border-radius:50px;font-size:0.85rem;text-decoration:none;transition:all 0.2s}
+    .nav-back:hover{border-color:var(--accent);color:var(--accent)}
+    .hero{min-height:100vh;display:flex;align-items:center;padding:8rem 6% 5rem;position:relative;overflow:hidden}
+    .hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,#ff6b6b22 0%,transparent 70%);top:-100px;right:-150px;pointer-events:none}
+    .badge{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#0a0f1e;font-size:2.5rem;width:70px;height:70px;border-radius:16px;margin-bottom:1.5rem}
+    .hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.1;letter-spacing:-0.04em;margin-bottom:1rem}
+    .hero h1 em{font-style:normal;color:var(--accent)}
+    .hero-sub{font-size:1rem;color:var(--muted);line-height:1.7;max-width:520px;margin-bottom:1.8rem;font-weight:300}
+    .hero-tags{display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:2rem}
+    .tag{background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--text);font-size:0.78rem;padding:0.35rem 0.85rem;border-radius:50px}
+    .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+    .btn-primary{background:var(--accent);color:#0a0f1e;font-family:'Syne',sans-serif;font-weight:700;padding:0.9rem 2rem;border-radius:50px;text-decoration:none;font-size:0.95rem;transition:all 0.2s}
+    .btn-primary:hover{transform:translateY(-2px);opacity:0.9}
+    .btn-secondary{border:1px solid var(--border);color:var(--text);padding:0.9rem 2rem;border-radius:50px;text-decoration:none;font-size:0.95rem;transition:all 0.2s}
+    .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+    .stats{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2.5rem}
+    .stat-num{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--accent);display:block}
+    .stat-lbl{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+    section{padding:5rem 6%}
+    .section-label{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;display:block}
+    .section-title{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:1rem;line-height:1.2}
+    .section-sub{color:var(--muted);font-size:0.95rem;line-height:1.7;max-width:500px;font-weight:300;margin-bottom:2.5rem}
+    #formateurs{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    .formateurs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+    .formateur-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.8rem;text-align:center;transition:transform 0.25s,border-color 0.25s}
+    .formateur-card:hover{transform:translateY(-4px)}
+    .formateur-img{width:85px;height:85px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--accent);margin:0 auto 1rem;display:block}
+    .formateur-avatar{width:85px;height:85px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;color:#0a0f1e;margin:0 auto 1rem}
+    .formateur-name{font-family:'Syne',sans-serif;font-weight:800;font-size:0.9rem;margin-bottom:0.3rem}
+    .formateur-role{color:var(--accent);font-size:0.75rem;font-weight:600;margin-bottom:0.6rem}
+    .formateur-bio{color:var(--muted);font-size:0.8rem;line-height:1.6;font-weight:300}
+    #tarifs{background:var(--bg)}
+    .tarifs-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:660px}
+    .tarif-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.8rem;position:relative;transition:transform 0.25s}
+    .tarif-card:hover{transform:translateY(-4px)}
+    .tarif-card.vip{border-color:rgba(123,97,255,0.4)}
+    .tarif-card.vip::before{content:'👑 VIP';position:absolute;top:-12px;right:16px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#0a0f1e;font-family:'Syne',sans-serif;font-weight:800;font-size:0.7rem;padding:0.25rem 0.8rem;border-radius:50px}
+    .tarif-mode{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:0.5rem}
+    .tarif-price{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--accent);margin-bottom:0.3rem}
+    .tarif-card.vip .tarif-price{color:var(--accent2)}
+    .tarif-duration{font-size:0.8rem;color:var(--muted);margin-bottom:1.2rem}
+    .tarif-features{list-style:none;display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.5rem}
+    .tarif-features li{font-size:0.82rem;color:var(--muted);display:flex;gap:0.5rem;font-weight:300}
+    .tarif-features li::before{content:'✓';color:var(--accent);font-weight:700;flex-shrink:0}
+    .tarif-card.vip .tarif-features li::before{color:var(--accent2)}
+    .tarif-btn{display:block;width:100%;text-align:center;padding:0.85rem;border-radius:10px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;text-decoration:none;background:var(--accent);color:#0a0f1e;transition:all 0.2s}
+    .tarif-btn:hover{opacity:0.85}
+    .tarif-card.vip .tarif-btn{background:var(--accent2);color:white}
+    .bientot{text-align:center;margin-top:0.6rem;font-size:0.72rem;color:var(--muted)}
+    .rdv-options{display:flex;flex-direction:column;gap:1rem;max-width:500px}
+    .rdv-option{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--text);transition:all 0.2s}
+    .rdv-option:hover{border-color:var(--accent);transform:translateX(4px)}
+    .rdv-icon{font-size:1.8rem;flex-shrink:0}
+    .rdv-title{font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;margin-bottom:0.2rem}
+    .rdv-desc{font-size:0.78rem;color:var(--muted);font-weight:300}
+    .wa-chat-box{max-width:560px;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5);border:1px solid var(--border)}
+    .wa-chat-header{background:#1f2c34;padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem}
+    .wa-avatar{width:38px;height:38px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:#0a0f1e;font-size:0.9rem}
+    .wa-chat-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem}
+    .wa-status{font-size:0.68rem;color:#8899a6}
+    .wa-chat-body{background:#0b141a;padding:1.2rem;display:flex;flex-direction:column;gap:0.5rem;max-height:360px;overflow-y:auto}
+    .wa-msg{display:flex}
+    .wa-received{justify-content:flex-start}
+    .wa-sent{justify-content:flex-end}
+    .wa-bubble{max-width:80%;padding:0.65rem 0.9rem;border-radius:8px;font-size:0.84rem;line-height:1.5}
+    .wa-received .wa-bubble{background:#1f2c34;color:#e9edef;border-top-left-radius:0}
+    .wa-sent .wa-bubble{background:#005c4b;color:#e9edef;border-top-right-radius:0}
+    .wa-sender{font-size:0.7rem;font-weight:700;color:var(--accent);margin-bottom:0.25rem}
+    .wa-time{font-size:0.6rem;color:#8899a6;text-align:right;margin-top:0.25rem}
+    footer{background:var(--surface);border-top:1px solid var(--border);padding:2rem 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    .footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:#00e5ff}
+    .footer-logo span{color:var(--text)}
+    footer p{color:var(--muted);font-size:0.78rem}
+    .wa-float{position:fixed;bottom:2rem;right:2rem;z-index:200;background:#25D366;color:white;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.5)}
+    .wa-float:hover{transform:scale(1.1)}
+    @media(max-width:768px){.tarifs-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<a class="wa-float" href="https://wa.me/2290157469220?text=Bonjour%20KGV%20Service%2C%20je%20veux%20m%27inscrire%20%C3%A0%20la%20formation%20UI/UX Design%20!" target="_blank">&#128318;</a>
+<nav>
+  <a class="nav-logo" href="index.html">KGV<span> Service</span></a>
+  <a class="nav-back" href="index.html">← Retour au site</a>
+</nav>
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div style="position:relative;max-width:730px">
+    <div class="badge">🖌️</div>
+    <h1>Formation UI/UX Design —<br/><em>Créez des interfaces magnifiques</em></h1>
+    <p class="hero-sub">Formation intensive de 14 jours pour maîtriser UI/UX Design de A à Z. Projets réels, formateurs experts, certificat inclus. Disponible à Cotonou et partout dans le monde 🌍</p>
+    <div class="hero-tags">
+      <span class="tag">⚡ 14 jours</span>
+      <span class="tag">🏠 Présentiel — Cotonou</span>
+      <span class="tag">🌍 En ligne — Monde entier</span>
+      <span class="tag">🏆 Certificat inclus</span>
+      <span class="tag">📚 Design</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#tarifs" class="btn-primary">S'inscrire maintenant</a>
+      <a href="#rdv" class="btn-secondary">Appel gratuit</a>
+    </div>
+    <div class="stats">
+      <div><span class="stat-num">14</span><span class="stat-lbl">Jours</span></div>
+      <div><span class="stat-num">10+</span><span class="stat-lbl">Projets</span></div>
+      <div><span class="stat-num">100%</span><span class="stat-lbl">Satisfaction</span></div>
+      <div><span class="stat-num">🌍</span><span class="stat-lbl">Partout</span></div>
+    </div>
+  </div>
+</section>
+<section id="formateurs">
+  <span class="section-label">Vos formateurs</span>
+  <h2 class="section-title">Apprenez avec les meilleurs</h2>
+  <p class="section-sub">Des experts passionnés avec une vraie expérience terrain.</p>
+  <div class="formateurs-grid">
+    <div class="formateur-card">
+      <img class="formateur-img" id="photo-jacques" alt="Jacques Ignace KOUGNIVON"/>
+      <div class="formateur-name">Jacques Ignace KOUGNIVON</div>
+      <div class="formateur-role">Développeur Full Stack & Ethical Hacker</div>
+      <p class="formateur-bio">Fondateur de KGV Service. Expert multi-technologie, forme des développeurs au Bénin et dans le monde.</p>
+    </div>
+    <div class="formateur-card">
+      <img class="formateur-img" id="photo-deo" alt="TEKPOR Déo Gratias"/>
+      <div class="formateur-name">TEKPOR Déo Gratias</div>
+      <div class="formateur-role">Expert Design & Web</div>
+      <p class="formateur-bio">Spécialiste en design et développement web. Maîtrise des meilleures pratiques modernes.</p>
+    </div>
+    <div class="formateur-card">
+      <div class="formateur-avatar">TE</div>
+      <div class="formateur-name">TEKPOR Emmanuel</div>
+      <div class="formateur-role">Expert Maintenance & Réseaux</div>
+      <p class="formateur-bio">Spécialiste en maintenance informatique, réseaux et infrastructure système.</p>
+    </div>
+  </div>
+</section>
+<section id="tarifs">
+  <span class="section-label">Investissement</span>
+  <h2 class="section-title">Choisissez votre formule</h2>
+  <p class="section-sub">Des tarifs adaptés à tous les budgets.</p>
+  <div class="tarifs-grid">
+    <div class="tarif-card">
+      <div class="tarif-mode">🌍 En ligne — Monde entier</div>
+      <div class="tarif-price">75 000 FCFA</div>
+      <div class="tarif-duration">14 jours de formation complète</div>
+      <ul class="tarif-features">
+        <li>Cours en direct via Zoom/Meet</li>
+        <li>Support WhatsApp pendant la formation</li>
+        <li>Exercices et projets pratiques</li>
+        <li>Certificat numérique KGV Service</li>
+        <li>Replay des sessions disponible</li>
+      </ul>
+      <a href="https://wa.me/2290157469220?text=Je%20veux%20m%27inscrire%20en%20ligne%20-%20formation%20UI/UX Design%20!" class="tarif-btn" target="_blank">S'inscrire via WhatsApp</a>
+      <div class="bientot">💳 Paiement en ligne — <span style="color:var(--accent)">Disponible bientôt</span></div>
+    </div>
+    <div class="tarif-card vip">
+      <div class="tarif-mode">🏠 Présentiel — Cotonou</div>
+      <div class="tarif-price">125 000 FCFA</div>
+      <div class="tarif-duration">14 jours de formation intensive</div>
+      <ul class="tarif-features">
+        <li>Cours en face à face à Cotonou</li>
+        <li>Matériel de cours inclus</li>
+        <li>Projets réels en équipe</li>
+        <li>Certificat physique + numérique</li>
+        <li>Suivi personnalisé post-formation</li>
+        <li>Accès au réseau KGV Service</li>
+      </ul>
+      <a href="https://wa.me/2290157469220?text=Je%20veux%20m%27inscrire%20en%20pr%C3%A9sentiel%20-%20formation%20UI/UX Design%20!" class="tarif-btn" target="_blank">S'inscrire via WhatsApp</a>
+      <div class="bientot">💳 Paiement en ligne — <span style="color:var(--accent2)">Disponible bientôt</span></div>
+    </div>
+  </div>
+</section>
+<section id="rdv" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <span class="section-label">Planifier</span>
+  <h2 class="section-title">Réservez votre session gratuite</h2>
+  <p class="section-sub">30 minutes d'appel gratuit pour discuter de votre projet de formation.</p>
+  <div class="rdv-options">
+    <a href="https://wa.me/2290157469220?text=Bonjour%2C%20je%20veux%20un%20appel%20pour%20la%20formation%20UI/UX Design%20!" class="rdv-option" target="_blank">
+      <span class="rdv-icon">💬</span>
+      <div><div class="rdv-title">Via WhatsApp</div><div class="rdv-desc">Contactez-nous directement pour un RDV rapide</div></div>
+    </a>
+    <a href="mailto:jacquesignace21@gmail.com?subject=RDV Formation UI/UX Design" class="rdv-option">
+      <span class="rdv-icon">✉️</span>
+      <div><div class="rdv-title">Par Email</div><div class="rdv-desc">jacquesignace21@gmail.com</div></div>
+    </a>
+    <div class="rdv-option" style="cursor:default">
+      <span class="rdv-icon">📞</span>
+      <div><div class="rdv-title">Par Téléphone</div><div class="rdv-desc">0155 778 672 / 0157 469 220 — Lun-Sam 8h-18h</div></div>
+    </div>
+  </div>
+</section>
+<section id="testi">
+  <span class="section-label">Ils ont appris avec nous</span>
+  <h2 class="section-title">Ce que disent nos apprenants</h2>
+  <div class="wa-chat-box">
+    <div class="wa-chat-header">
+      <div class="wa-avatar">🖌️</div>
+      <div><div class="wa-chat-name">Formation UI/UX Design — KGV Service</div><div class="wa-status">Groupe · 35 membres</div></div>
+    </div>
+    <div class="wa-chat-body">
+      <div class="wa-msg wa-received"><div class="wa-bubble"><div class="wa-sender">Kofi A. 🇬🇭</div>Formation UI/UX Design excellente ! Je recommande à tous 🙏 ⭐⭐⭐⭐⭐<div class="wa-time">10:05 ✓✓</div></div></div>
+      <div class="wa-msg wa-sent"><div class="wa-bubble">Merci Kofi ! C'était un plaisir 🎉<div class="wa-time">10:08 ✓✓</div></div></div>
+      <div class="wa-msg wa-received"><div class="wa-bubble"><div class="wa-sender">Fatou D. 🇸🇳</div>Formation bien structurée et pratique. Les formateurs sont patients. Merci KGV ! 💯<div class="wa-time">12:30 ✓✓</div></div></div>
+      <div class="wa-msg wa-received"><div class="wa-bubble"><div class="wa-sender">Marc T. 🇫🇷</div>Très haute qualité même en ligne. Je reviendrai pour d'autres formations 🔥<div class="wa-time">15:20 ✓✓</div></div></div>
+      <div class="wa-msg wa-sent"><div class="wa-bubble">Merci Marc ! On sera toujours là 😊🚀<div class="wa-time">15:23 ✓✓</div></div></div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-logo">KGV<span> Service</span></div>
+  <p>© 2026 Formation UI/UX Design — Cotonou 🇧🇯 & Monde entier 🌍</p>
+  <a href="index.html" style="color:var(--muted);font-size:0.78rem;text-decoration:none">← Retour au site</a>
+</footer>
+</body>
+</html>
